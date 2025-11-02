@@ -1,0 +1,26 @@
+import java.util.*; 
+public class WaterBottles { 
+    public static int numWaterBottles(int numBottles, int exchangeRate) { 
+        int total = numBottles; 
+        int empty = numBottles; 
+while (empty >= exchangeRate) { 
+            int newBottles = empty / exchangeRate; 
+            total += newBottles; 
+            empty = newBottles + (empty % exchangeRate); 
+        } 
+ 
+        return total; 
+    } 
+public static void main(String[] args) { 
+        int numBottles = 9; 
+        int exchangeRate = 3; 
+        System.out.println("Initial Bottles: " + numBottles); 
+        System.out.println("Exchange Rate: " + exchangeRate); 
+        System.out.println("Total Bottles Drunk: " + numWaterBottles(numBottles, 
+exchangeRate)); 
+    } 
+} 
+ 
+ 
+ 
+ 
